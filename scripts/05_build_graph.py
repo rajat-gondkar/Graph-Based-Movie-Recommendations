@@ -3,6 +3,7 @@
 Usage:
     python scripts/05_build_graph.py --mode full --wipe     # demo graph: all ratings
     python scripts/05_build_graph.py --mode eval --wipe     # evaluation graph: train ratings only
+    python scripts/05_build_graph.py --mode val --wipe      # tuning graph: earlier 80% of train ratings (D49)
     python scripts/05_build_graph.py --mode full            # re-run without --wipe: idempotent, same counts
 Switching between modes needs --wipe (D19). Neo4j must be running (docker compose up -d).
 """

@@ -1,6 +1,7 @@
-"""Grounded explanations from the graph path (spec section 9, D23, D24).
+"""Grounded explanations from the graph paths (spec section 9, D23, D24, D50).
 
-1. evidence(): the liked movies -> shared theme -> recommended movie path, as a structured object.
+1. evidence(): the liked movies -> shared theme -> recommended movie paths, plus liked movies linked to it by
+   SIMILAR edges (loved by the same people), as a structured object.
 2. The text is written either by the LLM (told to use only facts in the evidence) or by a fixed template.
 3. LLM texts are cached in data/cache/explanations_cache.json, keyed by user, movie, and the evidence.
 """

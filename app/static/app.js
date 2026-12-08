@@ -111,7 +111,7 @@
       <div class="page-head">
         <h1>Pick films you love</h1>
         <p class="lede">Browse by genre or theme and tap the heart on films you enjoyed. Pick at least ${MIN_LIKES},
-          then get recommendations explained through the themes they share.</p>
+          then get recommendations, each explained by its path through the graph.</p>
       </div>
       <div class="controls">
         <div class="segmented" role="group" aria-label="Browse by">

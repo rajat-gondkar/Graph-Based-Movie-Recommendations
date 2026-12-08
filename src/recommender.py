@@ -1,8 +1,9 @@
-"""Theme-based recommender over the Neo4j graph (spec section 8, D20-D22, D24).
+"""Graph recommender over Neo4j: themes, genres and similarity links (spec section 8, D20-D22, D24, D48-D50).
 
 score = alpha * graph_score + (1 - alpha) * popularity
-graph_score = (theme_norm + GENRE_WEIGHT * genre_norm) / (1 + GENRE_WEIGHT)
-All three parts are min-max scaled over the candidate pool (1.0 when every value is equal).
+graph_score = (1 - CF_WEIGHT) * content + CF_WEIGHT * similarity_norm
+content = (theme_norm + GENRE_WEIGHT * genre_norm) / (1 + GENRE_WEIGHT)
+Theme, genre, similarity and popularity are min-max scaled over the candidate pool (1.0 when every value is equal).
 
 Command line:
     python -m src.recommender --user 92
@@ -348,7 +349,7 @@ def _print_recs(recs: list[dict], explanations: list[dict] | None) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Theme-based movie recommendations from the knowledge graph.")
+    parser = argparse.ArgumentParser(description="Movie recommendations from the knowledge graph.")
     who = parser.add_mutually_exclusive_group(required=True)
     who.add_argument("--user", type=int, help="MovieLens userId in the graph")
     who.add_argument("--ratings", help='cold-start profile, e.g. "1:5,260:5,2571:4" (movieId:rating)')

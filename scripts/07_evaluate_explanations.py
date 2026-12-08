@@ -1,6 +1,6 @@
 """Phase 6B: explanation quality (spec 11.2, D29, D30).
 
-For 50 random evaluation users (seed 42), take the top-1 hybrid recommendation, write its explanation with the LLM
+For 50 random evaluation users (seed 42), take the top-1 recommendation of the final method, write its explanation with the LLM
 and with the template, and check both: faithfulness (every title and theme mentioned is in the evidence), rule
 compliance (names a liked title and an evidence theme), length, and LLM fallbacks. Path coverage comes from the
 accuracy run (share of top-10 items that have a theme path).
